@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Security Dashboard</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f2f2f2;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding-top: 40px;
+    }
+    .dashboard-box {
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.1);
+      width: 90%;
+      max-width: 900px;
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 20px;
+    }
+    table, th, td {
+      border: 1px solid #ccc;
+    }
+    th, td {
+      padding: 10px;
+      text-align: center;
+    }
+    th {
+      background: #4CAF50;
+      color: white;
+    }
+    td a {
+      text-decoration: none;
+      color: white;
+      padding: 5px 10px;
+      border-radius: 5px;
+      margin: 2px;
+      display: inline-block;
+    }
+    .checkin { background: #4CAF50; }
+    .checkout { background: #2196F3; }
+    .checkin:hover { background: #45a049; }
+    .checkout:hover { background: #0b7dda; }
+    .logout-link {
+      display: block;
+      text-align: center;
+      margin-top: 10px;
+      text-decoration: none;
+      font-weight: bold;
+      color: #333;
+    }
+    .logout-link:hover {
+      color: #4CAF50;
+    }
+  </style>
+</head>
+<body>
+  <div class="dashboard-box">
+    <h2>Welcome Security {{ name }}!</h2>
+
+    {% if visitors %}
+    <table>
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Designation</th>
+        <th>Phone</th>
+        <th>Date</th>
+        <th>Time</th>
+        <th>Added By</th>
+        <th>Status</th>
+        <th>Action</th>
+      </tr>
+      {% for visitor in visitors %}
+      <tr>
+        <td>{{ visitor.id }}</td>
+        <td>{{ visitor.name }}</td>
+        <td>{{ visitor.designation }}</td>
+        <td>{{ visitor.phone }}</td>
+        <td>{{ visitor.date }}</td>
+        <td>{{ visitor.time }}</td>
+        <td>{{ visitor.added_by }}</td>
+        <td>{{ visitor.status }}</td>
+        <td>
+          <a class="checkin" href="/update_status/{{ visitor.id }}/Checked In">Check In</a>
+          <a class="checkout" href="/update_status/{{ visitor.id }}/Checked Out">Check Out</a>
+        </td>
+      </tr>
+      {% endfor %}
+    </table>
+    {% else %}
+      <p style="text-align:center;">No visitors added yet.</p>
+    {% endif %}
+
+    <a class="logout-link" href="/logout">🚪 Logout</a>
+  </div>
+</body>
+</html>
+
+
+
+

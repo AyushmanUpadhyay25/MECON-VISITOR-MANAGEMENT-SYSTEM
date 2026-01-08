@@ -1,0 +1,129 @@
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: #f5f7fa;
+  display: flex;
+}
+
+.sidebar {
+  width: 220px;
+  background: #2c3e50;
+  height: 100vh;
+  color: #fff;
+  padding: 20px;
+  position: fixed;
+  overflow-y: auto;
+}
+.sidebar h2 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+.sidebar a {
+  display: block;
+  padding: 12px;
+  margin: 8px 0;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 6px;
+}
+.sidebar a:hover, .sidebar a.active {
+  background: #1abc9c;
+}
+
+.main-content {
+  margin-left: 240px;
+  padding: 20px;
+  flex: 1;
+}
+h2 {
+  margin-bottom: 20px;
+  color: #333;
+}
+
+.card {
+  background: #fff;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+input, select, button {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+button {
+  background: #1abc9c;
+  color: white;
+  border: none;
+  font-weight: bold;
+  cursor: pointer;
+}
+button:hover {
+  background: #16a085;
+}
+.success {
+  color: #27ae60;
+  font-weight: bold;
+  margin-top: 10px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+table thead {
+  background: #1abc9c;
+  color: white;
+}
+table th, table td {
+  padding: 12px;
+  border-bottom: 1px solid #ddd;
+  text-align: center;
+}
+table tr:hover {
+  background: #f1f1f1;
+}
+
+.approve-btn {
+  background: #27ae60;
+}
+.approve-btn:hover {
+  background: #219150;
+}
+.deny-btn {
+  background: #e74c3c;
+}
+.deny-btn:hover {
+  background: #c0392b;
+}
+
+.login-body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background: linear-gradient(135deg, #1abc9c, #16a085);
+}
+.login-container {
+  background: #fff;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  text-align: center;
+  width: 300px;
+}
+.login-container h2 {
+  margin-bottom: 20px;
+}
+
+@media (max-width: 768px) {
+  .sidebar {
+    width: 180px;
+  }
+  .main-content {
+    margin-left: 200px;
+  }
+}

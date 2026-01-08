@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Add Visitor</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f2f2f2;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .form-box {
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.1);
+      width: 400px;
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .form-box input, .form-box button {
+      width: 100%;
+      margin: 10px 0;
+      padding: 10px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      box-sizing: border-box;
+    }
+    .form-box button {
+      background: #4CAF50;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      border: none;
+    }
+    .form-box button:hover {
+      background: #45a049;
+    }
+    .back-link {
+      display: block;
+      text-align: center;
+      margin-top: 15px;
+      text-decoration: none;
+      color: #333;
+    }
+    .back-link:hover {
+      color: #4CAF50;
+    }
+  </style>
+</head>
+<body>
+  <div class="form-box">
+    <h2>Add Visitor</h2>
+    <form method="POST">
+      <input type="text" name="name" placeholder="Visitor Name" required>
+      <input type="text" name="designation" placeholder="Designation" required>
+      <input type="text" name="phone" placeholder="Phone Number" required>
+      <input type="date" name="visit_date" value="{{ today }}" required>
+      <input type="time" name="visit_time" value="{{ now }}" required>
+      <button type="submit">Add Visitor</button>
+    </form>
+    <a class="back-link" href="{{ url_for(session['role']) }}">⬅ Back</a>
+  </div>
+</body>
+</html>
+
